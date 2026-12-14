@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="instrumenti_stils.css">
+<title>Procedūras</title>
+</head>
+<body>
+<a href="instrumenti.html" class = "backtextcolor">Atpakaļ</a>
+<h2 class="textheading">Procedūras</h2>
+<main class="container">
+<br>
+<h4 class="atkape">Procedūra 1:  Procedūra jaunu pasūtījumu pievienošanai, kur katrs otrais jaunais pasūtījums saņem 20 % atlaidi</h4>
+<pre class="atkape">
+Drop procedure if exists jauns_pasutijums_ar_atlaidi;
+DELIMITER $$ 
+Create procedure jauns_pasutijums_ar_atlaidi( idKl int, id_instr int, pas_dat date, idMaks_v int, samaksats varchar(45))
+BEGIN
+	declare idPas int;
+    declare atlaide tinyint(3);
+    declare summa decimal(6,2);
+    set idPas = null;
+    case
+    when (select count(*) from pasutijums) % 2 = 0 then
+		set atlaide = 20;
+    when(select count(*) from pasutijums) % 2 = 1 then 
+		set atlaide = 0;
+	end case;
+	set summa = (select cena from instrumenti where idinstrumenti=id_instr)-
+    (atlaide*(select cena from instrumenti where idinstrumenti=id_instr))/100;
+    insert into pasutijums values(idPas, idKl, id_instr, pas_dat, atlaide, summa, idMaks_v, samaksats);
+    SELECT * FROM pasutijums WHERE idPasutijums=LAST_INSERT_ID();
+	
+END $$
+Delimiter ;
+<hr>
+<b>Procedūras izsaukšana:</b>
+call jauns_pasutijums_ar_atlaidi(1,1,'2023-01-09', 1, '0');
+</pre>
+<hr>
+<h4 class="atkape">Procedūra 2: Atrod visu informāciju par konkrētu klientu ievadot id(pasūtījumi un klienta informācija)</h4>
+<pre class="atkape">
+Drop procedure if exists klienta_info;
+DELIMITER $$ 
+Create procedure klienta_info(id INT)
+BEGIN
+	select klients.idKlients, Vards as 'Vārds', Uzvards as 'Uzvārds', Telefons, Epasts, Pilseta as 'Pilsēta', Iela,
+    Pasutijuma_datums as 'Pasūtīojuma datums',  Atlaide as 'Atlaide(%)', Summa, Samaksats as 'Vai samaksāts',
+    veids as 'Maksājuma veids', K_nosaukums as 'Kategorijas nosaukums',I_nosaukums as 'Instrumenta nosaukums', 
+    F_nosaukums as 'Firmas nosaukums', Modelis, Izmers as 'Izmērs', Cena, Krasa as 'Krāsa', Korpusa_virsma as 'Korpusa virsma'   
+    from pasutijums, klients, maksajuma_veids, instrumenti, firma, instrumenta_veids, kategorija 
+    where klients.idKlients=pasutijums.idKlients
+    and pasutijums.idMaksajuma_veids=maksajuma_veids.idMaksajuma_veids
+    and pasutijums.idInstrumenti=instrumenti.idinstrumenti 
+    and instrumenti.idFirma=firma.idFirma
+    and instrumenti.idInstrumenta_veids=instrumenta_veids.idInstrumenta_veids
+    and instrumenta_veids.idKategorija=kategorija.idKategorija
+    and  klients.idKlients = id;
+END $$
+Delimiter ;
+<hr>
+<b>Procedūras izsaukšana:</b>
+call klienta_info(1);
+</pre>
+<hr>
+<h4 class="atkape">Procedūra 3: Procedūra pievieno jaunu klientu un izveido klientam lietotājvārdu</h4>
+<pre class="atkape">
+Drop procedure if exists jauns_klients;
+DELIMITER $$ 
+Create procedure jauns_klients(vards varchar(45), uzvards varchar(45), telefons varchar(12), epasts varchar(45), pilseta varchar(45), iela varchar(45))
+BEGIN
+	declare idKl int;
+    declare lietotajv varchar(45);
+    set idKl = null;	  
+    set lietotajv = concat("K", (select count(*) from klients)+1, left(vards,3),left(uzvards,3));
+    -- select lietotajv;
+    insert into kursa_darbs.klients values(idKl, vards, uzvards, telefons, epasts, pilseta, iela, lietotajv);
+    SELECT * FROM klients WHERE idKlients=LAST_INSERT_ID();
+END $$
+Delimiter ;
+<hr>
+<b>Procedūras izsaukšana:</b>
+call jauns_klients('Juris', 'Liepa', '26965588','epasts11@gmail.com', 'Jelgava', 'Pētera 4');
+</pre>
+<hr>
+<br>
+<form action="proceduras_rezultats.php"method="post" class="atkape"> 
+<label for="ieraksts"><b>Ievadiet procedūru:</b></label>
+<br>
+<textarea name="ieraksts" required rows=5 cols=175></textarea>
+<br><br>
+<input type="submit" value="Procedūras izpilde">
+</form>
+<br>
+</main>
+<br>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Mūzikas Instrumenti</title>
+	<link rel="stylesheet" href="instrumenti_stils.css">
+</head>
+<body class="container">
+	<header >		 
+		<p class="tcenter">Mūzikas Instrumenti</p>
+	 
+	</header>
+
+	 <nav >
+		<ul class ="tcentersize">
+			<li><a href="skripti.html">Skripti</a></li>
+			<li><a href="tabulu_saraksts.php">Tabulas</a></li>
+			<li><a href="vaicajumu_saraksts.html">Vaicājumi</a></li>
+			<li><a href="proceduru_saraksts.html">Procedūras</a></li>
+			<li><a href="trigeru_saraksts.html">Trigeri</a></li>
+		</ul>
+	 </nav>
+	 
+	<main>
+		<br>
+		<h2 class="tcenter">Apraksts</h2>
+		<p>
+			Datu bāze atspoguļo primitīvu mūzikas instrumentu internetveikala principu. Datu bāze satur informāciju par mūzikas instrumentiem (modeli, izmēru, cenu, krāsu, materiālu), informāciju par mūzikas instrumentu ražotājiem, mūzikas instrumentu veidiem (akustiskās ģitāras, klasiskās ģitāras, sintezatori, digitālās klavieres utt.) un šos veidus arī sadala kategorijās (ģitāras, taustiņ instrumenti utt.). Datu bāze satur informāciju par klientu (vārds, uzvārds, telefons, e-pasts, adrese) un informāciju par klienta veikto pasūtījumu (pasūtījuma numurs, datums, atlaide, kopsumma, maksājuma veids un vai ir veikta apmaksa). Trūkums: veicot pasūtījumus, klients vienā pasūtījumā var pasūtīt tikai vienu mūzikas instrumentu. </p><p>
+		</p>
+		<h2 class="tcenter">Shēma</h2>
+		<img src="atteli/shema.png" class="icenter">
+		<p>Datu bāzes shēma sastāv no 7 tabulām. Tabula "klients" satur informāciju par datu bāzē reģistrēto klientu, klientu tabulai ir saite ar tabulu "pasutijums". Tabula "pasutijums" satur informāciju par klienta veikto pasūtījumu. Pasūtījumu tabulai ir saites ar tabulu "maksajuma_veids" un "instrumenti". Tabula "maksajuma_veids" satur informāciju par iespējamajiem pasūtījuma apmaksas veidiem. Tabula "instrumenti" satur visu informāciju par katru no datu bāzē esošajiem instrumentiem. Instrumentu tabulai ir saite ar tabulu "firma" un tabulu "instrumenta_veids". Tabula "firma" satur informāciju par visām instrumentu firmām, kas reģistrētas sistēmā. Tabula "instrumenta_veids" satur informāciju par datu bāzē reģistrētajiem instrumentu veidiem(basģitāras, akustiskās ģitāras, sintezatori utt.). Instrumentu veidu tabulai ir arī saite ar tabulu "kategorija", kura satur informāciju par datu bāzē reģistrētajām mūzikas instrumentu kategorijām(stīgu instrumenti, taustiņ instrumenti utt.)</p>
+		<h2 class="tcenter">ER diagramma</h2>	
+		<img src="atteli/ER.png" class="icenter"> 
+		<br>
+
+	</main>
+	
+	<footer >
+		<p>Samanta Veinberga</p>
+		<! https://www.delftstack.com/howto/html/html-todays-date/ -->
+			<div id="datums">
+				<script>
+					date = new Date();
+					year = date.getFullYear();
+					month = date.getMonth() + 1;
+					day = date.getDate();
+					document.getElementById("datums").innerHTML = day + "." + month + "." + year;
+				</script>
+			</div>
+	</footer>
+</body>
+</html>

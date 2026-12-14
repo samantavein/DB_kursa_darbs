@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="instrumenti_stils.css">
+	<title>Vaicājumi</title>
+</head>
+<body>
+<a href="instrumenti.html" class = "backtextcolor">Atpakaļ</a>
+<h2 class="textheading">Vaicājumi</h2>
+<main class="container">
+<br>
+<h4 class="atkape">Vaicājums 1: Kas nopirka instrumentu, kura modeļa nosaukumā ir burts M</h4>
+<pre class="atkape">
+select vards as 'Vārds', uzvards as 'Uzvārds', modelis as 'Modelis' 
+from klients, pasutijums, instrumenti 
+where klients.idKlients=pasutijums.idKlients 
+and pasutijums.idInstrumenti=instrumenti.idinstrumenti 
+and modelis like "%M%"
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 2: Visdārgākais mūzikas instruments</h4>
+<pre class="atkape">
+select I_nosaukums as 'Instrumenta nosaukums', modelis as 'Modelis', cena as 'Cena'
+from instrumenta_veids, instrumenti
+where instrumenta_veids.idInstrumenta_veids=instrumenti.idInstrumenta_veids
+and cena=(select max(cena) from instrumenti)
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 3: Ko katrs pircējs ir pasūtījis</h4>
+<pre class="atkape">
+select  klients.idKlients, vards as 'Vārds', uzvards as 'Uzvārds', I_nosaukums as 'Instrumenta nosaukums', modelis as 'Modelis'
+from klients, pasutijums, instrumenti, instrumenta_veids
+where klients.idKlients=pasutijums.idKlients 
+and pasutijums.idInstrumenti=instrumenti.idinstrumenti
+and instrumenti.idInstrumenta_veids=instrumenta_veids.idInstrumenta_veids
+order by klients.idKlients
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 4: Vispirktākais mūzikas instruments</h4>
+<pre class="atkape">
+select I_nosaukums as 'Instrumenta nosaukums' ,  modelis as 'Modelis', Count(pasutijums.idinstrumenti) as Daudzums
+from instrumenta_veids, instrumenti, pasutijums
+where instrumenta_veids.idInstrumenta_veids=instrumenti.idInstrumenta_veids 
+and pasutijums.idInstrumenti=instrumenti.idinstrumenti
+Group by pasutijums.idInstrumenti
+Order by Daudzums DESC
+limit 1
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 5: Izvadīt klientus, alfabētā secībā pēc uzvārda, pasūtījuma datums dilstošā secībā</h4>
+<pre class="atkape">
+select vards as 'Vārds', uzvards as 'Uzvārds', pasutijuma_datums as 'Pasūtījuma datums'
+from klients, pasutijums
+where  klients.idKlients=pasutijums.idKlients
+order by uzvards, Pasutijuma_datums desc
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 6: Izvadīt klienta ar id=2 veiktos pasūtījumus</h4>
+<pre class="atkape">
+select vards as 'Vārds', uzvards as 'Uzvārds', K_nosaukums as 'Kategorijas nosaukums',
+I_nosaukums as 'Instrumenta nosaukums', modelis as 'Modelis', 
+cena as 'Cena', F_nosaukums as 'Firmas nosaukums',
+pasutijuma_datums as 'Pasūtījuma datums', atlaide as 'Atlaide(%)', 
+summa as 'Summa', veids as 'Maksājuma veids'
+from klients, pasutijums, maksajuma_veids, instrumenti, firma, instrumenta_veids, kategorija
+where klients.idKlients=pasutijums.idKlients 
+and pasutijums.idInstrumenti=instrumenti.idinstrumenti
+and maksajuma_veids.idMaksajuma_veids=pasutijums.idMaksajuma_veids
+and firma.idFirma=instrumenti.idFirma
+and kategorija.idkategorija=instrumenta_veids.idKategorija
+and instrumenta_veids.idInstrumenta_veids=instrumenti.idInstrumenta_veids
+and klients.idKlients = 2
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 7: Visi klienti, kas nav veikuši samaksu vai veic maksājumu ar maksājumu karti</h4>
+<pre class="atkape">
+select klients.idKlients, vards as 'Vārds', uzvards as 'Uzvārds', veids as 'Maksājuma veids', samaksats as 'Vai samaksāts'
+from klients, pasutijums, maksajuma_veids
+where klients.idKlients=pasutijums.idKlients 
+and maksajuma_veids.idMaksajuma_veids=pasutijums.idMaksajuma_veids
+and (Samaksats = 0 or veids = 'Maksājumu karte')
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 8: Aprēķināt kopējos ieņēmumus 2022.gada 17.oktobrī</h4>
+<pre class="atkape">
+select pasutijuma_datums as 'Pasūtījuma datums', sum(summa) as 'Kopējie ieņēmumi'
+from pasutijums
+where Pasutijuma_datums = '2022-10-17'
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 9: Aprēķināt klienta ar id=4 kopējo cenu par visiem veiktajiem pasūtījumiem un veikto pasūtījumu skaitu</h4>
+<pre class="atkape">
+select klients.idKlients, vards as 'Vārds', uzvards as 'Uzvārds', sum(summa) as 'Kopsumma', count(pasutijums.idPasutijums) as 'Pasūtijumu skaits'
+from klients, pasutijums
+where  klients.idKlients=pasutijums.idKlients
+and klients.idKlients = 4
+</pre>
+<hr>
+<h4 class="atkape">Vaicājums 10: Aprēķināt ieņēmumus pārdodot visa veida instrumentus kategorijā ģitāra un cik instrumenti ir pārdoti šajā kategorijā</h4>
+<pre class="atkape">
+select K_nosaukums as 'Kategorijas nosaukums', count(pasutijums.idPasutijums) as 'Pārdoto instrumentu skaits', sum(summa) as 'Kopsumma'
+from kategorija, instrumenta_veids, instrumenti, pasutijums
+where kategorija.idkategorija=instrumenta_veids.idKategorija
+and instrumenta_veids.idInstrumenta_veids=instrumenti.idInstrumenta_veids
+and pasutijums.idInstrumenti=instrumenti.idinstrumenti
+and (pasutijums.idInstrumenti between 1 and 5)
+</pre>
+<hr>
+<br>
+<form action="vaicajuma_rezultats.php"method="post"  class="atkape"> 
+<label for="ieraksts"><b>Ievadiet vaicajumu:</b></label>
+<br>
+<textarea name="ieraksts" required rows=5 cols=175></textarea>
+<br><br>
+<input type="submit" value="Vaicajuma izpilde">
+</form>
+<br>
+</main>
+<br>
+</body>
+</html>

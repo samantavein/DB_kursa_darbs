@@ -1,0 +1,156 @@
+/* viss fons */
+body {	
+	background-color:   #474747 ;
+	margin: 0;
+}
+/* izveido tabulai ramiti*/
+table, th, td {
+	border: 1px solid;
+	border-collapse: collapse;
+	padding: 3px;
+	margin-left: auto;
+	margin-right: auto;
+	
+}
+/*krasa pogai atpakal*/
+.backtextcolor{
+	color: white;
+}
+/*teksta centresana*/
+.tcenter{
+	text-align: center;
+}
+
+/*teksta centresana un izmers*/
+.tcentersize{
+	text-align: center;
+	font-size: 1.5rem;
+}
+
+/*bilzu centresana*/
+.icenter{
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+/*atkapes tekstam*/
+.atkape{
+	padding: 0rem 1rem;
+}
+/*noformejums tabulu sarakta izvadisanai*/
+.tsarakts{
+	padding: 0rem 1rem;
+	font-size: 1.3rem;
+}
+
+header {
+	background-color: #000000 ;
+	color: white;
+	padding: 3rem 1rem;
+}
+footer {
+	background-color:  #bdbdbd ;	
+	padding: 2rem 1rem;
+	margin-top: 2rem;
+
+}
+header p, footer p {
+	font-family: 'Tahoma', sansserif;
+	margin: 0;
+
+}
+header p {
+	font-size: 4rem;
+	font-weight: 700;
+	font-variant: small-caps;	
+}
+
+/*Nav bloks - navigācijas linkiem*/
+nav {
+	background-color:  #bdbdbd  ;	
+	padding: 1rem;
+}
+nav ul {
+	margin: 0;
+	padding: 0;
+}
+nav ul li {
+	list-style-type: none;
+	display: inline-block;
+}
+nav ul li::after {
+ content: " | ";
+}
+nav ul li:last-child::after {
+	content: "";
+}
+nav ul li a {
+	color: #000000;
+}
+
+/*Main bloks*/
+main {
+	background-color: #f7f7f7 ;
+	margin-top: 1.5rem;
+}
+main p {
+	text-align: justify;
+	padding: 0rem 2rem;
+}
+
+/* tabulas virsraksta rinda */
+.theading {
+	background-color: #000000;
+	color: white;
+}
+
+/*iekraso katru otro tabulas rindu */ 
+.divtabula tr:nth-child(even){background-color: #eaeaea ;}
+/*iekraso rindu kur atrodas kursors*/
+.divtabula tr:hover {background-color:  #a9a9a9 }
+
+/* Visi pelekie virsraksti*/
+.textheading{
+	display: block;
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;	
+	text-align: center;
+	background-color:   #bdbdbd;
+	padding: 1.5rem 1rem;
+	margin-top: 0;
+}
+
+@media screen and (min-width: 1300px) {	
+
+	html {
+		font-size: 16px;
+	}
+	main {
+		padding: 0;
+	}
+
+	.container {
+		display: block;
+		width: 1300px;
+		margin-left: auto;
+		margin-right: auto;	
+	}
+
+	footer p {
+		width: 1300px;
+		margin-left:auto;
+		margin-right: auto;	
+	}
+	
+	.textheading{
+		display: block;
+		width: 1270px;
+		margin-left: auto;
+		margin-right: auto;	
+		text-align: center;
+		background-color:   #bdbdbd;
+		padding: 1.5rem 1rem;
+		margin-top: 0;
+	}
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="instrumenti_stils.css">
+<title>Trigeri</title>
+</head>
+<body>
+<a href="instrumenti.html" class = "backtextcolor">Atpakaļ</a>
+<h2 class="textheading">Trigeri</h2>
+<main class="container">
+<br>
+<h4 class="atkape">Trigeris 1: Iegūst jaunā reģistŗētā klienta informāciju(vārdu, uzvārdu, epastu, lietotajvārdu)</h4>
+<pre class="atkape">
+drop trigger if exists klienta_info;
+DELIMITER $$
+CREATE TRIGGER klienta_info after insert on klients
+FOR EACH ROW
+	BEGIN
+		SET @vards=NEW.Vards;
+		SET @uzvards=NEW.Uzvards;
+        set @epasts=NEW.Epasts;
+        SET @lietv=NEW.Lietotajvards;
+	END
+$$ DELIMITER ;
+
+call jauns_klients('Juris', 'Liepa', '26965588','epasts11@gmail.com', 'Jelgava', 'Pētera 4');
+select @vards as "Vārds", @uzvards as "Uzvārds", @epasts as "Epasts", @lietv as "Lietotajvārds";
+</pre>
+<hr>
+<h4 class="atkape">Trigeris 2:  Pārbauda vai pasūtījums ir apmaksāts, (ja samaksats = 1, tad izvada tekstu "Apmaksšts", ja samaksats = 0 izvada tekstu "Nav apmaksāts"</h4>
+<pre class="atkape">
+drop trigger if exists apmaksas_stauss;
+DELIMITER $$
+CREATE TRIGGER apmaksas_stauss before INSERT ON pasutijums
+FOR EACH ROW
+	BEGIN
+		if(new.Samaksats = '0') then
+			set new.Samaksats='Nav apmaksāts';
+		elseif(new.Samaksats = '1') then
+			set new.Samaksats='Apmaksāts';
+		else 
+			set new.Samaksats='Nav infromācijas';
+	end if;
+END
+$$ DELIMITER ;
+
+call jauns_pasutijums_ar_atlaidi(1,1,'2023-01-09', 1, '1');
+SELECT * FROM pasutijums WHERE idPasutijums=LAST_INSERT_ID();
+</pre>
+<hr>
+<h4 class="atkape">Trigeris 3: Cik jauni pasūtijumi ir veikti konkrētās dienas laikā</h4>
+<pre class="atkape">
+drop trigger if exists pasutijumu_skaits;
+DELIMITER $$
+CREATE TRIGGER pasutijumu_skaits after INSERT ON pasutijums
+FOR EACH ROW
+	BEGIN
+		if(new.Pasutijuma_datums = current_date()) then
+			set @tot = @tot+1;            
+		end if;	
+END
+$$ DELIMITER ;
+
+set @tot = 0;
+call jauns_pasutijums_ar_atlaidi(1,1,current_date(), 1, '0');
+select @tot as "Pasūtijumu skaits";
+</pre>
+<hr>
+<br>
+<form action="trigera_rezultats.php"method="post" class="atkape"> 
+<label for="ieraksts"><b>Ievadiet trigeri:</b></label>
+<br>
+<textarea name="ieraksts" required rows=5 cols=175></textarea>
+<br><br>
+<input type="submit" value="Trigera izpilde">
+</form>
+<br>
+</main>
+<br>
+</body>
+</html>
